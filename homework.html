@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 40px;
+      line-height: 1.5;
+    }
+
+    .comment {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .comment:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .emailP {
+      margin: 0 0 8px;
+      font-weight: bold;
+      color: #2563eb;
+      font-size: 14px;
+      word-break: break-all;
+    }
+
+    .comment p:last-child {
+      margin: 0;
+      color: #333;
+      font-size: 15px;
+    }
+  </style>
+  <body>
+    <script>
+      // Сделать запрос на сервер
+      // https://jsonplaceholder.typicode.com/comments
+      // Вывести комментарии в виде как это показано на видео
+
+      const req = new XMLHttpRequest();
+      let arr, result;
+      req.open("GET", "https://jsonplaceholder.typicode.com/comments");
+      req.addEventListener("readystatechange", () => {
+        if (req.readyState === 4 && req.status === 200) {
+          arr = JSON.parse(req.responseText);
+          result = arr.map((el) => {
+            return `<p class='emailP'>${el.email}</p><p class='comment'>${el.body}</p>`;
+          });
+          document.body.insertAdjacentHTML("beforeend", result.join(""));
+        }
+      });
+      req.send();
+    </script>
+  </body>
+</html>
